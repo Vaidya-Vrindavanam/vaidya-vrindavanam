@@ -35,8 +35,12 @@ export default defineConfig({
         if (url.includes('/blog/') || url.includes('/conditions/')) {
           return { ...item, lastmod: new Date().toISOString().split('T')[0] };
         }
-        // Treatment and package pages — updated May 2026
-        if (url.includes('/treatments/') || url.includes('/packages/') || url.includes('/karkidaka-chikitsa/')) {
+        // Karkidaka page absorbed the former package page — December 2026
+        if (url.includes('/karkidaka-chikitsa/') || url.endsWith('/packages/')) {
+          return { ...item, lastmod: '2026-12-09' };
+        }
+        // Treatment pages — updated May 2026
+        if (url.includes('/treatments/')) {
           return { ...item, lastmod: '2026-05-20' };
         }
         // Core static pages (homepage, about, contact, listing pages)

@@ -23,7 +23,7 @@ export const treatmentSeoDescriptions: Record<string, string> = {
   'njavara-kizhi':
     'Njavara Kizhi (Shashtika Shali Pinda Sweda) — rice bolus therapy for paralysis, arthritis & muscle wasting. Vaidya Vrindavanam, Haripad, Kerala.',
   'njavara-theppu':
-    'Njavara Theppu — medicated Njavara rice paste for skin rejuvenation, muscle nourishment & anti-ageing. Ayurvedic therapy at Vaidya Vrindavanam, Haripad.',
+    'What is Njavara Theppu? Warm Njavara rice paste in herbal milk, left on the skin 30–45 min. Benefits for skin, scalp & muscle, and sessions in Haripad.',
   'pichu':
     'Pichu — warm medicated oil pad for localised pain in joints, spine & head. Gentle Kerala Ayurvedic therapy at Vaidya Vrindavanam, Haripad, Alappuzha.',
   'pizhichil':
@@ -60,7 +60,7 @@ export const treatmentSeoTitles: Record<string, string> = {
   'abhyangam-swedam':       'Abhyangam Swedam Haripad',
   'marma-chikitsa':         'Marma Chikitsa Haripad',
   'njavara-kizhi':          'Njavara Kizhi Haripad',
-  'njavara-theppu':         'Njavara Theppu Haripad',
+  'njavara-theppu':         'Njavara Theppu: Benefits & Procedure',
 };
 
 // Per-slug title overrides for Sanity blog posts. Visible article headings stay

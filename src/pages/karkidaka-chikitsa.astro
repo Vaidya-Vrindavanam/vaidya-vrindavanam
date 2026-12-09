@@ -3,11 +3,80 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import FAQAccordion from '../components/FAQAccordion.astro';
 import CTABanner from '../components/CTABanner.astro';
-import { whatsappLink, PHONE_PRIMARY, PHONE_PRIMARY_RAW, PHONE_SECONDARY, PHONE_SECONDARY_RAW, EMAIL } from '../config/contact';
+import {
+  whatsappLink,
+  PHONE_PRIMARY,
+  PHONE_PRIMARY_RAW,
+  PHONE_SECONDARY,
+  PHONE_SECONDARY_RAW,
+  EMAIL,
+  CLINIC_NAME,
+  ADDRESS_STREET,
+  ADDRESS_LOCALITY,
+  ADDRESS_DISTRICT,
+  ADDRESS_REGION,
+  ADDRESS_POSTAL_CODE,
+  ADDRESS_COUNTRY_LABEL,
+  POSTAL_ADDRESS_SCHEMA,
+} from '../config/contact';
+import { KARKIDAKAM } from '../config/season';
 import '../styles/hero-animations.css';
 
+// This page is the single Karkidaka URL. The former package page
+// (/packages/karkidaka-chikitsa/) was merged in here and 301s to this URL
+// (see vercel.json), so both pages stop competing for the same queries.
 const pageUrl = 'https://vaidyavrindavanam.com/karkidaka-chikitsa/';
-const waLink = whatsappLink("Hi, I'd like to learn more about Karkidaka Chikitsa at Vaidya Vrindavanam.");
+const waLinkGeneral = whatsappLink("Hi, I'm interested in the Karkidaka Chikitsa Package. Please share the schedule and inclusions.");
+
+const tiers = [
+  {
+    name: '7-Day Karkidaka Retreat',
+    duration: '7 days',
+    waLink: whatsappLink("Hi, I'd like details about the 7-day Karkidaka Chikitsa Package at Vaidya Vrindavanam."),
+    suitedFor: 'Working professionals, first-time Ayurveda visitors, gentle reset',
+    therapies: [
+      'Daily Abhyangam (medicated oil massage)',
+      'Pizhichil or Elakizhi (alternate days)',
+      'Shirodhara (3 sessions)',
+      'Karkidaka Kanji every morning',
+      'Rasayana herbal formulations',
+      'Doctor consultation (Day 1, Day 4, Day 7)',
+    ],
+  },
+  {
+    name: '14-Day Karkidaka Chikitsa',
+    duration: '14 days',
+    popular: true,
+    waLink: whatsappLink("Hi, I'd like details about the 14-day Karkidaka Chikitsa Package at Vaidya Vrindavanam."),
+    suitedFor: 'Chronic joint pain, stress, post-monsoon immunity: our most-booked tier',
+    therapies: [
+      'Full Panchakarma sequence (Snehapanam → Vamanam or Virechanam)',
+      'Daily Abhyangam + Swedam',
+      'Pizhichil (5 sessions)',
+      'Navarakizhi (5 sessions)',
+      'Shirodhara (7 sessions)',
+      'Karkidaka Vasthi (medicated enema course)',
+      'Daily Karkidaka Kanji + Rasayana ghritam',
+      'Doctor consultations every 3 days',
+    ],
+  },
+  {
+    name: '21-Day Karkidaka Rasayana',
+    duration: '21 days',
+    waLink: whatsappLink("Hi, I'd like details about the 21-day Karkidaka Chikitsa Package at Vaidya Vrindavanam."),
+    suitedFor: 'Rheumatoid arthritis, paralysis recovery, deep rejuvenation, NRI patients',
+    therapies: [
+      'Complete Panchakarma course (Poorvakarma → Pradhanakarma → Paschatkarma)',
+      'Daily Abhyangam, Pizhichil and Navarakizhi rotation',
+      'Shirodhara (14 sessions)',
+      'Sirovasti (7 sessions)',
+      'Marma Chikitsa with chiropractic alignment',
+      'Karkidaka Kanji + customised Rasayana protocol',
+      'Diet, yoga and lifestyle plan to carry home',
+      'Daily doctor review',
+    ],
+  },
+];
 
 const therapies = [
   { slug: 'abhyangam-swedam', name: 'Abhyangam', role: 'Preparatory full-body warm-oil massage. Opens the channels (srotas) and prepares deeper tissues to receive medicated decoctions.', when: 'Every day of the programme' },
@@ -40,8 +109,12 @@ const faqs = [
     answer: 'Karkidakam (കർക്കടകം) is the last month of the Malayalam calendar, corresponding to the zodiac sign Cancer (Karkata in Sanskrit, the crab). It falls roughly between 17 July and 16 August in the Gregorian calendar and marks the peak of the south-west monsoon in Kerala. Because crops are scarce in this month, it is also traditionally called "Panja Masam", and turning attention inward to the body\'s detoxification was historically how Kerala households used the time.',
   },
   {
-    question: 'When does Karkidakam fall?',
-    answer: 'Karkidakam usually falls from mid-July to mid-August in the Malayalam calendar. Ask us for the current season dates and programme availability before you plan your treatment.',
+    question: `When is Karkidakam ${KARKIDAKAM.year}?`,
+    answer: `Karkidakam ${KARKIDAKAM.year} begins on or around ${KARKIDAKAM.start} (Karkidakam 1) and runs to around ${KARKIDAKAM.end}, when the Malayalam month of Chingam begins. Karkidaka Vavu falls on ${KARKIDAKAM.vavu}. Every year Karkidakam falls from mid-July to mid-August; we confirm the exact dates against the Kerala almanac and share residential availability when you enquire.`,
+  },
+  {
+    question: 'What are the Karkidaka Chikitsa package rates?',
+    answer: `Karkidaka Chikitsa package rates depend on duration, therapy mix and whether you choose residential or out-patient care. Because Karkidaka Chikitsa is fully personalised after a doctor consultation, we share an itemised quote on request. WhatsApp ${PHONE_PRIMARY} or call ${PHONE_SECONDARY} for current package rates; we will also confirm room availability and pick-up assistance from Kochi, Trivandrum or Kollam.`,
   },
   {
     question: 'Why is the monsoon the best season for Ayurvedic treatment?',
@@ -76,8 +149,16 @@ const faqs = [
     answer: 'In Kerala households, the month of Karkidakam is also when the Ramayana is read aloud daily, the "Ramayana Maasam." Spiritually, the practice is meant to clear mental impurities just as Karkidaka Chikitsa clears physical ones. Both are paired: cleansing the body through Panchakarma and Kanji, and clearing the mind through scripture reading and devotion. Many Kerala families still observe both side by side.',
   },
   {
-    question: 'Where can I take Karkidaka Chikitsa in Kerala?',
-    answer: `Vaidya Vrindavanam in Haripad (Alappuzha district, Kerala) offers 7, 14 and 21-day Karkidaka Chikitsa packages, supervised in person by Dr. Jayakrishnan T J and Dr. Ganga S S. We are about 3 hours from Kochi airport, 3 hours from Trivandrum airport, and 2 hours from Kollam. Airport pickup is available. WhatsApp ${PHONE_PRIMARY} or call ${PHONE_SECONDARY} for the current schedule.`,
+    question: 'Is there a Karkidaka Chikitsa package near me in Trivandrum or Kochi?',
+    answer: 'Vaidya Vrindavanam in Haripad is within easy reach of patients searching from Trivandrum, Kochi, Kollam, Alappuzha and Pathanamthitta: about 3 hours from Kochi airport, 3 hours from Trivandrum airport, and 2 hours from Kollam. Guests travelling from Trivandrum or Kochi usually book the 14-day or 21-day tier so the travel is worth a complete Panchakarma sequence. Airport pickup is available for residential guests.',
+  },
+  {
+    question: 'How is your Karkidaka Chikitsa different from Kottakkal or other Kerala centres?',
+    answer: 'Two differences. First, our signature is Marma Chikitsa combined with modern chiropractic correction: alongside classical Karkidaka Panchakarma, we address the structural component of joint and back conditions, which most centres do not. Second, we are a small clinical practice (operating since 2014) rather than a large resort: every guest is personally seen by the senior Vaidya each day, and protocols are adjusted in real time rather than following a fixed brochure schedule. Pricing is also typically 25–40% lower than the large branded chains for an equivalent therapy mix.',
+  },
+  {
+    question: 'Where are you located and how do I reach you?',
+    answer: `${CLINIC_NAME} is near RK Junction on NH-66 in Haripad, Alappuzha district, Kerala, about 3 hours from Kochi airport (COK), 3 hours from Trivandrum airport (TRV), and 2 hours from Kollam. Address: ${ADDRESS_STREET}, ${ADDRESS_LOCALITY}, ${ADDRESS_DISTRICT}, ${ADDRESS_REGION} ${ADDRESS_POSTAL_CODE}. We can arrange airport pickup for residential package guests; mention this when you WhatsApp ${PHONE_PRIMARY}.`,
   },
 ];
 
@@ -88,23 +169,23 @@ const schema = {
       '@type': 'MedicalWebPage',
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
-      name: 'Karkidaka Chikitsa: The Complete Guide to Monsoon Ayurveda in Kerala',
-      description: 'A clinical guide to Karkidaka Chikitsa: the classical Kerala monsoon Ayurveda treatment. Origins, therapies, Karkidaka Kanji, who benefits and how to begin.',
-      inLanguage: ['en-IN'],
+      name: `Karkidaka Chikitsa ${KARKIDAKAM.year}: Packages and Complete Guide`,
+      description: 'Karkidaka Chikitsa packages (7, 14 and 21-day) in Haripad, Kerala, with a clinical guide to the classical monsoon Ayurveda treatment: origins, therapies, Karkidaka Kanji, who benefits and how to begin.',
+      inLanguage: ['en-IN', 'ml-IN'],
       about: { '@type': 'MedicalCondition', name: 'Seasonal monsoon detoxification and rejuvenation in Ayurveda' },
       audience: { '@type': 'PeopleAudience', geographicArea: { '@type': 'Country', name: 'India' } },
-      lastReviewed: '2026-05-19',
+      lastReviewed: '2026-12-09',
       reviewedBy: { '@type': 'Physician', name: 'Dr. Jayakrishnan T J' },
       mainContentOfPage: { '@type': 'WebPageElement', cssSelector: 'main' },
     },
     {
       '@type': 'Article',
       '@id': `${pageUrl}#article`,
-      headline: 'Karkidaka Chikitsa: The Complete Guide to Monsoon Ayurveda in Kerala',
+      headline: `Karkidaka Chikitsa ${KARKIDAKAM.year}: Packages and Complete Guide`,
       description: 'Karkidaka Chikitsa is the classical Kerala monsoon-season Ayurveda treatment. This guide covers its origins, the therapies involved, Karkidaka Kanji, the conditions it helps, and how to take it at home or at a clinic.',
       url: pageUrl,
       datePublished: '2026-05-19',
-      dateModified: '2026-05-19',
+      dateModified: '2026-12-09',
       inLanguage: 'en-IN',
       author: [
         { '@type': 'Person', name: 'Dr. Jayakrishnan T J', jobTitle: 'BAMS, Ayurveda' },
@@ -118,6 +199,46 @@ const schema = {
       },
       about: { '@type': 'Thing', name: 'Karkidaka Chikitsa' },
       mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'Karkidaka Chikitsa Package',
+      alternateName: ['Karkidaka Vavu Chikitsa', 'Monsoon Ayurveda Treatment', 'Karkidakam Treatment'],
+      serviceType: 'Seasonal Ayurvedic Panchakarma',
+      category: 'Ayurveda',
+      description: 'Classical Karkidaka Chikitsa (Karkidakam monsoon treatment) combining Abhyangam, Pizhichil, Navarakizhi, Shirodhara, Karkidaka Vasthi, Karkidaka Kanji and personalised Rasayana herbs. Available as 7-day, 14-day and 21-day residential or out-patient packages.',
+      url: pageUrl,
+      areaServed: [
+        { '@type': 'State', name: 'Kerala' },
+        { '@type': 'City', name: 'Alappuzha' },
+        { '@type': 'City', name: 'Haripad' },
+        { '@type': 'City', name: 'Kochi' },
+        { '@type': 'City', name: 'Trivandrum' },
+        { '@type': 'City', name: 'Kollam' },
+      ],
+      provider: {
+        '@type': 'MedicalBusiness',
+        '@id': 'https://vaidyavrindavanam.com/#organization',
+        name: CLINIC_NAME,
+        url: 'https://vaidyavrindavanam.com',
+        telephone: PHONE_PRIMARY,
+        email: EMAIL,
+        address: POSTAL_ADDRESS_SCHEMA,
+        medicalSpecialty: 'Ayurveda',
+        foundingDate: '2014',
+      },
+      availableChannel: [
+        { '@type': 'ServiceChannel', serviceUrl: `https://wa.me/${PHONE_PRIMARY_RAW}`, name: 'WhatsApp Booking' },
+        { '@type': 'ServiceChannel', servicePhone: PHONE_SECONDARY, name: 'Phone' },
+      ],
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'INR',
+        availability: 'https://schema.org/InStock',
+        url: `${pageUrl}#packages`,
+        description: 'Contact for current package pricing and seasonal availability. 7, 14 and 21-day tiers are personalised after consultation.',
+      },
     },
     {
       '@type': 'FAQPage',
@@ -141,8 +262,8 @@ const schema = {
 ---
 
 <BaseLayout
-  title="Karkidaka Chikitsa Guide"
-  description="Karkidaka Chikitsa: the classical Kerala monsoon Ayurveda treatment. Panchakarma, Karkidaka Kanji and Rasayana, explained by practising Vaidyas in Haripad."
+  title={`Karkidaka Chikitsa ${KARKIDAKAM.year}: Packages & Guide`}
+  description={`Karkidakam ${KARKIDAKAM.year} starts around ${KARKIDAKAM.start.replace(` ${KARKIDAKAM.year}`, '')}. 7, 14 and 21-day Karkidaka Chikitsa packages in Haripad, Kerala: Panchakarma, Kanji and Rasayana by resident Vaidyas.`}
   schema={schema}
 >
   <!-- HERO, editorial / asymmetric / Malayalam glyph watermark -->
@@ -164,17 +285,28 @@ const schema = {
       style="color: var(--color-gold-watermark);"
     >ക</div>
     <div class="relative z-10 max-w-3xl mx-auto" style="position: relative; z-index: 10;">
-      <p class="hero-eyebrow text-[11px] tracking-[5px] uppercase text-brand-gold mb-6">A Field Guide · Karkidakam</p>
+      <p class="hero-eyebrow text-[11px] tracking-[5px] uppercase text-brand-gold mb-6">Seasonal Programme · Karkidakam {KARKIDAKAM.year}</p>
       <h1 class="hero-heading font-display font-light text-text-primary leading-[0.95] tracking-tight" style="font-size: clamp(2.5rem, 6vw + 1rem, 5.5rem);">
-        Karkidaka Chikitsa Guide
+        Karkidaka Chikitsa Packages &amp; Guide
       </h1>
       <div class="hero-line w-12 h-px bg-brand-gold mt-8 origin-left"></div>
       <p class="hero-sub text-base md:text-lg text-text-secondary mt-8 leading-relaxed font-light max-w-xl">
-        Kerala's classical monsoon Ayurveda, every section of the practice, explained by practising Vaidyas. Origins, the seven therapies, Karkidaka Kanji, contraindications, and how to begin.
+        Kerala's classical monsoon Ayurveda in 7, 14 and 21-day packages, supervised in person by our resident Vaidyas in Haripad, Alappuzha. Below: the packages, then every part of the practice explained, from the seven therapies to Karkidaka Kanji and who should avoid it.
       </p>
-      <div class="hero-cta mt-10">
-        <a href="/packages/karkidaka-chikitsa/" class="inline-flex items-center justify-center min-h-[44px] bg-brand-gold text-brand-bg px-7 py-4 text-xs font-bold tracking-widest">
-          View Karkidaka Chikitsa Package →
+      <div class="hero-cta flex gap-3 flex-wrap mt-10">
+        <a href="#packages" class="inline-flex items-center justify-center min-h-[44px] bg-brand-gold text-brand-bg px-7 py-4 text-xs font-bold tracking-widest">
+          See the 7, 14 &amp; 21-day Packages →
+        </a>
+        <a
+          href={waLinkGeneral}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-analytics-event="package_inquiry_click"
+          data-analytics-location="karkidaka_hero"
+          data-analytics-value="Karkidaka Chikitsa"
+          class="inline-flex items-center justify-center min-h-[44px] bg-brand-whatsapp text-white px-7 py-4 text-xs font-bold tracking-widest"
+        >
+          Enquire on WhatsApp
         </a>
       </div>
     </div>
@@ -189,12 +321,41 @@ const schema = {
     </ol>
   </nav>
 
+  <!-- KARKIDAKAM DATES, quick answer for date searches (values in src/config/season.ts) -->
+  <section id="dates" class="py-12 px-6 bg-brand-bg scroll-mt-20">
+    <div class="max-w-3xl mx-auto border border-brand-gold p-6 md:p-8 bg-brand-bg/60">
+      <h2 class="text-xl md:text-2xl font-display font-light text-text-primary">When is Karkidakam {KARKIDAKAM.year}?</h2>
+      <div class="w-8 h-px bg-brand-gold my-4"></div>
+      <p class="text-sm md:text-base text-text-secondary leading-relaxed">
+        <strong class="text-text-primary">Karkidakam {KARKIDAKAM.year} begins on or around {KARKIDAKAM.start}</strong> (Karkidakam 1, <span lang="ml">കർക്കടകം 1</span>) and runs to around {KARKIDAKAM.end}, when the Malayalam month of Chingam begins. It is the last month of the Malayalam calendar and the traditional season for Karkidaka Chikitsa.
+      </p>
+      <dl class="grid sm:grid-cols-3 gap-4 mt-6 text-sm">
+        <div>
+          <dt class="text-[11px] tracking-[3px] uppercase text-brand-gold">Karkidakam begins</dt>
+          <dd class="text-text-primary mt-1">{KARKIDAKAM.start}</dd>
+        </div>
+        <div>
+          <dt class="text-[11px] tracking-[3px] uppercase text-brand-gold">Karkidaka Vavu</dt>
+          <dd class="text-text-primary mt-1">{KARKIDAKAM.vavu}</dd>
+        </div>
+        <div>
+          <dt class="text-[11px] tracking-[3px] uppercase text-brand-gold">Karkidakam ends</dt>
+          <dd class="text-text-primary mt-1">{KARKIDAKAM.end}</dd>
+        </div>
+      </dl>
+      <p class="text-xs text-text-muted italic mt-5">
+        Dates follow the Kerala almanac; we confirm the exact days each year. Residential rooms for the 14 and 21-day tiers fill first, so share your preferred dates early.
+      </p>
+    </div>
+  </section>
+
   <!-- TABLE OF CONTENTS -->
   <section id="table-of-contents" class="py-10 px-6 bg-brand-bg-alt border-y border-brand-gold-dim">
     <div class="max-w-3xl mx-auto">
       <p class="text-[11px] tracking-[3px] uppercase text-brand-gold mb-4 text-center">On This Page</p>
       <ol class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-text-secondary list-decimal pl-5">
         <li><a href="#what-is" class="inline-flex items-center min-h-[44px] hover:text-brand-gold">What is Karkidaka Chikitsa?</a></li>
+        <li><a href="#packages" class="inline-flex items-center min-h-[44px] hover:text-brand-gold">Packages: 7, 14 &amp; 21 days</a></li>
         <li><a href="#classical-references" class="inline-flex items-center min-h-[44px] hover:text-brand-gold">Classical references &amp; tradition</a></li>
         <li><a href="#why-monsoon" class="inline-flex items-center min-h-[44px] hover:text-brand-gold">Why monsoon for Panchakarma?</a></li>
         <li><a href="#three-pillars" class="inline-flex items-center min-h-[44px] hover:text-brand-gold">The three pillars</a></li>
@@ -205,6 +366,7 @@ const schema = {
         <li><a href="#diet-lifestyle" class="inline-flex items-center min-h-[44px] hover:text-brand-gold">Diet &amp; lifestyle in Karkidakam</a></li>
         <li><a href="#contraindications" class="inline-flex items-center min-h-[44px] hover:text-brand-gold">Who should avoid it</a></li>
         <li><a href="#how-to-begin" class="inline-flex items-center min-h-[44px] hover:text-brand-gold">How to begin</a></li>
+        <li><a href="#location" class="inline-flex items-center min-h-[44px] hover:text-brand-gold">Location &amp; travel times</a></li>
         <li><a href="#faq" class="inline-flex items-center min-h-[44px] hover:text-brand-gold">Frequently asked questions</a></li>
       </ol>
     </div>
@@ -226,6 +388,66 @@ const schema = {
         </p>
         <p>
           A practical Karkidaka programme today runs 7, 14 or 21 days at a clinic or hospital, though the classical recommendation is the full month. Outside the clinic, families still observe a lighter version at home: daily Karkidaka Kanji, a Karkidaka diet that avoids cold and fermented food, daily self-Abhyangam (oil massage), and rest. Both versions count.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES, merged in from the former /packages/karkidaka-chikitsa/ page -->
+  <section id="packages" class="py-20 px-6 bg-brand-bg-alt border-y border-brand-gold-dim scroll-mt-20">
+    <div class="max-w-5xl mx-auto">
+      <SectionHeader label="The Packages" heading="What's Included in Our Karkidaka Chikitsa Package" subtitle="Choose by duration: the final protocol is personalised after consultation" />
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        {tiers.map((tier) => (
+          <div class:list={["relative flex flex-col p-6", tier.popular ? "border border-brand-gold bg-brand-gold/5 md:scale-[1.05] md:z-10" : "border border-brand-gold-border bg-brand-bg/60"]}>
+            {tier.popular && (
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-gold text-brand-bg text-[10px] font-bold tracking-widest px-3 py-1">MOST BOOKED</div>
+            )}
+            <h3 class="text-lg font-display text-text-primary text-center mt-2">{tier.name}</h3>
+            <p class="text-xs text-brand-gold text-center mt-1 tracking-widest uppercase">{tier.duration}</p>
+            <p class="text-xs text-text-muted italic text-center leading-relaxed mt-3">{tier.suitedFor}</p>
+            <ul class="mt-5 space-y-2 flex-1">
+              {tier.therapies.map((t) => (
+                <li class="text-sm text-text-secondary leading-relaxed">{t}</li>
+              ))}
+            </ul>
+            <a
+              href={tier.waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-event="package_inquiry_click"
+              data-analytics-location="karkidaka_tiers"
+              data-analytics-value={tier.name}
+              class="flex items-center justify-center min-h-[44px] mt-6 bg-brand-gold text-brand-bg px-5 py-3 text-xs font-bold tracking-widest"
+            >
+              ENQUIRE ON WHATSAPP →
+            </a>
+          </div>
+        ))}
+      </div>
+      <p class="text-xs text-text-muted text-center mt-8 italic max-w-2xl mx-auto">
+        Pricing depends on duration, therapy mix and residential vs. out-patient care. Itemised quote shared on request. Ask for current dates and room availability.
+      </p>
+    </div>
+  </section>
+
+  <!-- MALAYALAM SUMMARY -->
+  <section lang="ml" class="py-16 px-6 bg-brand-bg">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="text-xs tracking-[3px] uppercase text-brand-gold mb-3" lang="en">Karkidaka Chikitsa in Malayalam · കർക്കടക ചികിത്സ മലയാളത്തിൽ</p>
+      <h2 class="text-2xl md:text-3xl font-display font-light text-text-primary tracking-wide">
+        കർക്കടക ചികിത്സ എന്താണ്?
+      </h2>
+      <div class="w-8 h-px bg-brand-gold mx-auto mt-4 mb-6"></div>
+      <div class="text-text-secondary leading-loose space-y-4 text-base text-left">
+        <p>
+          കർക്കടക മാസത്തിലെ പരമ്പരാഗത ആയുർവേദ ചികിത്സയാണ് കർക്കടക ചികിത്സ. ഈ കാലത്ത് ശരീരത്തിലെ വാത ദോഷം വർദ്ധിക്കുകയും, ദഹനശക്തി കുറയുകയും ചെയ്യും. അതുകൊണ്ടാണ് ഈ മാസത്തിൽ പഞ്ചകർമ, രസായനം, കർക്കടക കഞ്ഞി എന്നിവ ഏറ്റവും ഫലപ്രദമാകുന്നത്.
+        </p>
+        <p>
+          ഹരിപ്പാട് വൈദ്യ വൃന്ദാവനത്തിൽ, 2014 മുതൽ പ്രവർത്തിക്കുന്നു, ഞങ്ങൾ 7, 14, 21 ദിവസത്തെ കർക്കടക ചികിത്സ പാക്കേജുകൾ വാഗ്ദാനം ചെയ്യുന്നു. പിഴിച്ചിൽ, നവരക്കിഴി, ശിരോധാര, കർക്കടക വസ്തി, അഭ്യംഗം എന്നിവ ഉൾപ്പെടുന്നു. വൈദ്യൻമാരുടെ നേരിട്ടുള്ള മേൽനോട്ടത്തിൽ, വ്യക്തിഗതമായ ചികിത്സാ പദ്ധതി.
+        </p>
+        <p class="text-sm">
+          ബുക്ക് ചെയ്യാൻ വാട്സ്ആപ്പ് ചെയ്യുക: <a href={waLinkGeneral} class="text-brand-gold underline" target="_blank" rel="noopener noreferrer">{PHONE_PRIMARY}</a>
         </p>
       </div>
     </div>
@@ -488,9 +710,20 @@ const schema = {
       </div>
       <div class="mt-10 border border-brand-gold p-6 bg-brand-bg/60 text-center">
         <p class="text-[11px] tracking-[3px] uppercase text-brand-gold">Ready to begin?</p>
-        <h3 class="text-xl md:text-2xl font-display text-text-primary mt-2">See our Karkidaka Chikitsa Package</h3>
-        <p class="text-sm text-text-secondary mt-3 max-w-xl mx-auto">7, 14 and 21-day tiers, supervised in person by Dr. Jayakrishnan T J. Ask for current dates and residential availability.</p>
-        <a href="/packages/karkidaka-chikitsa/" class="inline-flex items-center justify-center min-h-[44px] mt-5 bg-brand-gold text-brand-bg px-7 py-3 text-xs font-bold tracking-widest">VIEW PACKAGE DETAILS →</a>
+        <h3 class="text-xl md:text-2xl font-display text-text-primary mt-2">Plan your Karkidakam {KARKIDAKAM.year} stay</h3>
+        <p class="text-sm text-text-secondary mt-3 max-w-xl mx-auto">7, 14 and 21-day tiers, supervised in person by Dr. Jayakrishnan T J. Send your dates and main concerns on WhatsApp and we'll share a personalised quote within a few hours.</p>
+        <div class="flex gap-3 justify-center flex-wrap mt-5">
+          <a
+            href={waLinkGeneral}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics-event="package_inquiry_click"
+            data-analytics-location="karkidaka_how_to_begin"
+            data-analytics-value="Karkidaka Chikitsa"
+            class="inline-flex items-center justify-center min-h-[44px] bg-brand-whatsapp text-white px-7 py-3 text-xs font-bold tracking-widest"
+          >WHATSAPP TO BOOK</a>
+          <a href="#packages" class="inline-flex items-center justify-center min-h-[44px] bg-brand-gold text-brand-bg px-7 py-3 text-xs font-bold tracking-widest">COMPARE PACKAGES ↑</a>
+        </div>
       </div>
     </div>
   </section>
@@ -519,14 +752,14 @@ const schema = {
           <p class="text-xs text-text-secondary leading-relaxed mt-3">Resident Vaidya at Vaidya Vrindavanam. Specialises in women's health, PCOS, menstrual disorders, postnatal Rasayana and personalised Karkidaka protocols for female guests.</p>
         </div>
       </div>
-      <p class="text-[11px] text-text-muted text-center italic mt-5">Last reviewed: 19 May 2026 · Vaidya Vrindavanam Ayurveda Hospital, Haripad, Alappuzha, Kerala, operating since 2014.</p>
+      <p class="text-[11px] text-text-muted text-center italic mt-5">Last reviewed: 9 December 2026 · Vaidya Vrindavanam Ayurveda Hospital, Haripad, Alappuzha, Kerala, operating since 2014.</p>
     </div>
   </section>
 
   <!-- WHERE-TO-TAKE, geo/near-me coverage, no eyebrow, left-aligned -->
-  <section class="py-20 px-6 bg-brand-bg-alt">
+  <section id="location" class="py-20 px-6 bg-brand-bg-alt scroll-mt-20">
     <div class="max-w-prose mx-auto">
-      <SectionHeader heading="Karkidaka Chikitsa Near You" subtitle="Authentic monsoon Ayurveda in central Kerala" align="left" />
+      <SectionHeader heading="Karkidaka Chikitsa Near You" subtitle="Authentic monsoon Ayurveda in Haripad, Alappuzha, central Kerala" align="left" />
       <div class="text-text-secondary leading-relaxed space-y-4 text-base">
         <p>
           Most patients searching for <strong class="text-text-primary">Karkidaka Chikitsa near me</strong> in Kerala find that the strongest concentration of authentic clinics sits along the central Travancore belt, Alappuzha, Kollam, Pathanamthitta and Ernakulam districts. Vaidya Vrindavanam is in <strong class="text-text-primary">Haripad, Alappuzha district</strong>, well within drive range of every major Kerala city:
@@ -538,8 +771,42 @@ const schema = {
           <li class="flex gap-3"><span aria-hidden="true" class="text-brand-gold shrink-0">✦</span><span><strong class="text-text-primary">Karkidaka Chikitsa in Kollam:</strong> 2 hours by road.</span></li>
         </ul>
         <p>
-          Many patients also compare us against the well-known <strong class="text-text-primary">Karkidaka Chikitsa Kottakkal</strong> centre in Malappuram. Both Karkidaka Chikitsa Kerala practitioners follow classical protocols; the difference is scale and personalisation, see our FAQ below for a detailed comparison. The importance of Karkidaka Chikitsa is the same whichever clinic you choose: it remains the single most effective annual Ayurvedic intervention in the Kerala calendar.
+          Many patients also compare us against the well-known <strong class="text-text-primary">Karkidaka Chikitsa Kottakkal</strong> centre in Malappuram. Both Karkidaka Chikitsa Kerala practitioners follow classical protocols; the difference is scale and personalisation, see our <a href="#faq" class="text-brand-gold underline">FAQ</a> for a detailed comparison. The importance of Karkidaka Chikitsa is the same whichever clinic you choose: it remains the single most effective annual Ayurvedic intervention in the Kerala calendar.
         </p>
+      </div>
+    </div>
+    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 mt-12 items-start">
+      <div class="space-y-4 text-sm text-text-secondary leading-relaxed">
+        <div>
+          <p class="text-xs tracking-[3px] uppercase text-brand-gold mb-2">Address</p>
+          <p class="text-text-primary">{CLINIC_NAME}</p>
+          <p>{ADDRESS_STREET}</p>
+          <p>{ADDRESS_LOCALITY}, {ADDRESS_DISTRICT} district</p>
+          <p>{ADDRESS_REGION}, {ADDRESS_COUNTRY_LABEL} {ADDRESS_POSTAL_CODE}</p>
+        </div>
+        <div>
+          <p class="text-xs tracking-[3px] uppercase text-brand-gold mb-2">Contact</p>
+          <p>WhatsApp: <a href={waLinkGeneral} target="_blank" rel="noopener noreferrer" data-analytics-event="whatsapp_click" data-analytics-location="karkidaka_location" class="text-text-primary hover:text-brand-gold transition-colors duration-150">{PHONE_PRIMARY}</a></p>
+          <p>Phone: <a href={`tel:+${PHONE_SECONDARY_RAW}`} data-analytics-event="phone_click" data-analytics-location="karkidaka_location" class="text-text-primary hover:text-brand-gold transition-colors duration-150">{PHONE_SECONDARY}</a></p>
+          <p>Email: <a href={`mailto:${EMAIL}`} class="text-text-primary hover:text-brand-gold transition-colors duration-150">{EMAIL}</a></p>
+        </div>
+        <div>
+          <p class="text-xs tracking-[3px] uppercase text-brand-gold mb-2">Hours</p>
+          <p>Monday – Saturday: 9 AM – 12 PM &amp; 4 PM – 7 PM</p>
+          <p>Sunday: Closed</p>
+          <p class="text-xs text-text-muted italic mt-2">Airport pickup available for residential package guests.</p>
+        </div>
+      </div>
+      <div class="aspect-[4/3] border border-brand-gold-border overflow-hidden bg-brand-bg">
+        <iframe
+          src="https://www.google.com/maps?q=Vaidya+Vrindavanam+Haripad+Alappuzha+Kerala&output=embed"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Vaidya Vrindavanam Ayurveda Hospital, Haripad, Alappuzha, Kerala"
+        ></iframe>
       </div>
     </div>
   </section>
@@ -560,7 +827,7 @@ const schema = {
   <section class="py-10 px-6 bg-brand-bg-alt border-t border-brand-gold-dim">
     <div class="max-w-3xl mx-auto text-center">
       <p class="text-sm text-text-secondary leading-relaxed">
-        Karkidaka Chikitsa is one of several <a href="/packages/" class="text-brand-gold underline">Ayurvedic treatment packages</a> we offer in Kerala, alongside Rejuvenation, Detox, Weight Loss and Relaxation programmes. Explore our full range of <a href="/packages/" class="text-brand-gold underline">Ayurvedic packages in Kerala</a>, or ask us about current <a href="/packages/karkidaka-chikitsa/" class="text-brand-gold underline">Karkidaka Chikitsa package details</a>.
+        Karkidaka Chikitsa is one of several <a href="/packages/" class="text-brand-gold underline">Ayurvedic treatment packages</a> we offer in Kerala, alongside Rejuvenation, Detox, Weight Loss and Relaxation programmes. Explore our full range of <a href="/packages/" class="text-brand-gold underline">Ayurvedic packages in Kerala</a>, or compare the <a href="#packages" class="text-brand-gold underline">Karkidaka Chikitsa package tiers</a> above.
       </p>
     </div>
   </section>

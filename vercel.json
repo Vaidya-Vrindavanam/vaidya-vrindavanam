@@ -9,6 +9,16 @@
       "has": [{ "type": "host", "value": "www.vaidyavrindavanam.com" }],
       "destination": "https://vaidyavrindavanam.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/packages/karkidaka-chikitsa",
+      "destination": "/karkidaka-chikitsa/",
+      "permanent": true
+    },
+    {
+      "source": "/packages/karkidaka-chikitsa/",
+      "destination": "/karkidaka-chikitsa/",
+      "permanent": true
     }
   ],
   "headers": [

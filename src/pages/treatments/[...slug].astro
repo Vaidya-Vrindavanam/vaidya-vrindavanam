@@ -51,7 +51,7 @@ const waLink = `https://wa.me/${PHONE_PRIMARY_RAW}?text=${waMessage}`;
 
 // Treatments that are part of the seasonal Karkidaka Chikitsa package.
 // When the current slug is in this list, render a seasonal callout linking
-// to /packages/karkidaka-chikitsa/.
+// to the packages section of /karkidaka-chikitsa/.
 const KARKIDAKA_PACKAGE_TREATMENTS = new Set([
   'abhyangam-swedam',
   'pizhichil',
@@ -306,7 +306,7 @@ const schema = {
                     <p class="text-sm text-text-secondary leading-relaxed mt-2">{treatment.name} is one of the core therapies of <a href="/karkidaka-chikitsa/" class="text-brand-gold underline">Karkidaka Chikitsa</a>, the classical Kerala monsoon Ayurveda treatment performed each year during Karkidakam. Read the full guide or ask us about the current seasonal programme.</p>
                     <div class="flex flex-wrap gap-3 mt-4">
                       <a href="/karkidaka-chikitsa/" class="inline-flex items-center min-h-[44px] text-[10px] tracking-widest uppercase border border-brand-gold text-brand-gold px-4 py-2 hover:bg-brand-gold hover:text-brand-bg transition-colors">Read the Full Guide</a>
-                      <a href="/packages/karkidaka-chikitsa/" class="inline-flex items-center min-h-[44px] text-[10px] tracking-widest uppercase bg-brand-gold text-brand-bg px-4 py-2">Explore Seasonal Care →</a>
+                      <a href="/karkidaka-chikitsa/#packages" class="inline-flex items-center min-h-[44px] text-[10px] tracking-widest uppercase bg-brand-gold text-brand-bg px-4 py-2">See Seasonal Packages →</a>
                     </div>
                   </div>
                 </section>

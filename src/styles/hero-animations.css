@@ -1,7 +1,6 @@
 /* Hero entrance animation — staggered reveal, exponential ease.
-   Used by the Karkidaka pillar (/karkidaka-chikitsa/) and the package page
-   (/packages/karkidaka-chikitsa/). The pages share the same .hero-* class
-   contract so they share one keyframe set.
+   Used by the Karkidaka page (/karkidaka-chikitsa/) through the .hero-* class
+   contract.
 
    Composite-only properties (opacity + transform) — no layout thrash.
    Respects prefers-reduced-motion. */
